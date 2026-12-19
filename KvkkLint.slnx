@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KvkkLint.Core/KvkkLint.Core.csproj" />
+  </Folder>
+</Solution>

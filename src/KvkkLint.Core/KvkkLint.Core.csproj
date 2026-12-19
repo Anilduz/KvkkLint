@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>KvkkLint.Core</PackageId>
+    <Description>Static checks for Turkish KVKK (Law No. 6698) problems in web forms: missing privacy notices, pre-checked or bundled consent boxes, special-category data, unconditional tracking scripts.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="KvkkLint.Tests" />
+  </ItemGroup>
+</Project>
