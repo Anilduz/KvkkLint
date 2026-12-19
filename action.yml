@@ -1,0 +1,81 @@
+name: kvkklint
+description: Scan web forms (HTML, Razor, JSX/TSX, Vue) for Turkish KVKK compliance problems and report them to GitHub code scanning.
+author: Anıl Düz
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  path:
+    description: File or directory to scan, relative to the workspace.
+    required: false
+    default: "."
+  fail-on:
+    description: Fail the step when a finding at or above this level exists (error, warning, info, none).
+    required: false
+    default: error
+  upload-sarif:
+    description: Upload the SARIF report to GitHub code scanning (needs `security-events: write`).
+    required: false
+    default: "true"
+  sarif-file:
+    description: Where to write the SARIF report.
+    required: false
+    default: kvkklint.sarif
+  lang:
+    description: Message language, en or tr.
+    required: false
+    default: en
+  dotnet-version:
+    description: .NET SDK version used to build kvkklint.
+    required: false
+    default: 10.0.x
+
+outputs:
+  exit-code:
+    description: kvkklint exit code (0 clean, 1 findings at or above fail-on, 2 error).
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ inputs.dotnet-version }}
+
+    - name: Build kvkklint
+      shell: bash
+      run: dotnet build "${{ github.action_path }}/src/KvkkLint.Cli/KvkkLint.Cli.csproj" -c Release --nologo -v quiet
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        KVKKLINT_DLL: ${{ github.action_path }}/src/KvkkLint.Cli/bin/Release/net10.0/kvkklint.dll
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        LANG_OPT: ${{ inputs.lang }}
+      run: |
+        set +e
+        dotnet "$KVKKLINT_DLL" scan "$SCAN_PATH" --lang "$LANG_OPT" --fail-on none
+        dotnet "$KVKKLINT_DLL" scan "$SCAN_PATH" --lang "$LANG_OPT" --format sarif --output "$SARIF_FILE" --fail-on "$FAIL_ON"
+        echo "exit-code=$?" >> "$GITHUB_OUTPUT"
+
+    - name: Upload SARIF
+      if: ${{ inputs.upload-sarif == 'true' && always() }}
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: kvkklint
+
+    - name: Check result
+      shell: bash
+      env:
+        EXIT_CODE: ${{ steps.scan.outputs.exit-code }}
+      run: |
+        if [ "$EXIT_CODE" != "0" ]; then
+          echo "::error::kvkklint found problems (exit code $EXIT_CODE)"
+          exit "$EXIT_CODE"
+        fi
