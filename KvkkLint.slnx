@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/KvkkLint.Cli/KvkkLint.Cli.csproj" />
     <Project Path="src/KvkkLint.Core/KvkkLint.Core.csproj" />
+    <Project Path="src/KvkkLint.Mcp/KvkkLint.Mcp.csproj" />
   </Folder>
 </Solution>
