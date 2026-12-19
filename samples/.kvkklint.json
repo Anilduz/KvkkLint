@@ -1,0 +1,7 @@
+{
+  // Example configuration. Globs are relative to the folder being scanned.
+  "ignore": ["**/*.stories.tsx"],
+  "rules": {
+    "KVKK006": "warning"
+  }
+}

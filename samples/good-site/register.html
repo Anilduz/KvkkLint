@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Örnek Mağaza - Üye Ol</title>
+</head>
+<body>
+  <form action="/uye-ol" method="post">
+    <input name="ad" placeholder="Adınız" required>
+    <input name="soyad" placeholder="Soyadınız" required>
+    <input type="email" name="eposta" placeholder="E-posta" required>
+
+    <div>
+      <label for="tckn">TC Kimlik No (isteğe bağlı)</label>
+      <input id="tckn" name="tckn" maxlength="11" aria-describedby="tckn-help">
+      <small id="tckn-help">Yalnızca e-Arşiv fatura düzenlemek amacıyla istenir.</small>
+    </div>
+
+    <p>
+      Kişisel verileriniz <a href="/aydinlatma-metni">Aydınlatma Metni</a> kapsamında işlenir.
+    </p>
+
+    <label>
+      <input type="checkbox" name="sozlesme" required>
+      <a href="/uyelik-sozlesmesi">Üyelik sözleşmesini</a> okudum ve kabul ediyorum.
+    </label>
+
+    <label>
+      <input type="checkbox" name="profil">
+      Kişiselleştirilmiş öneriler için alışveriş geçmişimin işlenmesine açık rıza veriyorum. (İsteğe bağlı)
+    </label>
+
+    <label>
+      <input type="checkbox" name="iys">
+      Kampanyalardan haberdar olmak için ticari elektronik ileti almak istiyorum. (İsteğe bağlı)
+    </label>
+
+    <button>Üye ol</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Örnek Mağaza - Üye Ol</title>
+</head>
+<body>
+  <form action="/uye-ol" method="post">
+    <input name="ad" placeholder="Adınız">
+    <input name="soyad" placeholder="Soyadınız">
+    <input type="email" name="eposta" placeholder="E-posta">
+
+    <!-- KVKK006: national ID with no stated purpose -->
+    <label for="tckn">TC Kimlik No</label>
+    <input id="tckn" name="tckn" maxlength="11">
+
+    <!-- KVKK003: notice acknowledgement and açık rıza in one box, and it is required -->
+    <label>
+      <input type="checkbox" name="kvkk" required>
+      <a href="/aydinlatma-metni">Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesine açık rıza veriyorum.
+    </label>
+
+    <!-- KVKK004: İYS consent glued to the membership agreement -->
+    <label>
+      <input type="checkbox" name="uyelik" required>
+      Üyelik sözleşmesini kabul ediyorum ve kampanyalardan haberdar olmak için ticari elektronik ileti almak istiyorum.
+    </label>
+
+    <!-- KVKK002: pre-checked -->
+    <label>
+      <input type="checkbox" name="profil" checked>
+      Kişiselleştirilmiş öneriler için alışveriş geçmişimin kullanılmasını kabul ediyorum.
+    </label>
+
+    <button>Üye ol</button>
+  </form>
+</body>
+</html>

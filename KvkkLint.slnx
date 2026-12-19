@@ -4,4 +4,7 @@
     <Project Path="src/KvkkLint.Core/KvkkLint.Core.csproj" />
     <Project Path="src/KvkkLint.Mcp/KvkkLint.Mcp.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KvkkLint.Tests/KvkkLint.Tests.csproj" />
+  </Folder>
 </Solution>

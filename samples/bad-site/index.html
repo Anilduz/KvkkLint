@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Örnek Kafe - İletişim</title>
+  <!-- KVKK007: analytics and pixel load before any cookie choice -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE123"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EXAMPLE123');
+  </script>
+  <script>
+    !function(f,b,e,v,n,t,s){/* trimmed */}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '000000000000000');
+  </script>
+</head>
+<body>
+  <h1>Bize ulaşın</h1>
+
+  <!-- KVKK001: no aydınlatma metni link; KVKK008: plain http action -->
+  <form action="http://forms.example.com/contact" method="post">
+    <label for="name">Ad Soyad</label>
+    <input id="name" name="adSoyad" type="text">
+
+    <label for="mail">E-posta</label>
+    <input id="mail" name="email" type="email">
+
+    <label for="gsm">Cep telefonu</label>
+    <input id="gsm" name="telefon" type="tel">
+
+    <label for="msg">Mesajınız</label>
+    <textarea id="msg" name="mesaj"></textarea>
+
+    <button type="submit">Gönder</button>
+  </form>
+</body>
+</html>

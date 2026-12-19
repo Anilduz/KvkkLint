@@ -1,0 +1,31 @@
+@page
+@model AppointmentModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h1>Örnek Diş Kliniği - Randevu</h1>
+
+<form method="post" asp-page-handler="Book">
+    <div>
+        <label asp-for="Input.FullName">Ad Soyad</label>
+        <input asp-for="Input.FullName" />
+    </div>
+    <div>
+        <label asp-for="Input.Phone">Telefon</label>
+        <input asp-for="Input.Phone" type="tel" />
+    </div>
+    <div>
+        <label for="complaint">Şikayetiniz / kronik rahatsızlıklarınız (isteğe bağlı)</label>
+        <textarea id="complaint" asp-for="Input.HealthNotes"></textarea>
+    </div>
+    <p>
+        Bilgileriniz <a asp-page="/Aydinlatma">KVKK Aydınlatma Metni</a> kapsamında işlenir.
+    </p>
+    <label>
+        <input type="checkbox" asp-for="Input.HealthConsent" />
+        Sağlık verilerimin randevu ve tedavi planlaması için işlenmesine
+        <a asp-page="/AcikRiza">Açık Rıza Metni</a> kapsamında açık rıza veriyorum.
+    </label>
+    <button type="submit">Randevu oluştur</button>
+</form>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Örnek Kafe - İletişim</title>
+  <!-- Analytics stays inert until the consent banner switches type to text/javascript -->
+  <script type="text/plain" data-category="analytics" data-src="https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE123"></script>
+  <script type="text/plain" data-category="analytics">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EXAMPLE123');
+  </script>
+</head>
+<body>
+  <h1>Bize ulaşın</h1>
+
+  <form action="https://forms.example.com/contact" method="post">
+    <label for="name">Ad Soyad</label>
+    <input id="name" name="adSoyad" type="text">
+
+    <label for="mail">E-posta</label>
+    <input id="mail" name="email" type="email">
+
+    <label for="msg">Mesajınız</label>
+    <textarea id="msg" name="mesaj"></textarea>
+
+    <p class="small">
+      Kişisel verileriniz yalnızca mesajınızı yanıtlamak için işlenir.
+      Ayrıntılar için <a href="/aydinlatma-metni">Aydınlatma Metni</a>'ni inceleyebilirsiniz.
+    </p>
+    <button type="submit">Gönder</button>
+  </form>
+</body>
+</html>
