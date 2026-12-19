@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>kvkklint</AssemblyName>
+    <RootNamespace>KvkkLint.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>kvkklint</ToolCommandName>
+    <PackageId>KvkkLint</PackageId>
+    <Description>kvkklint: scan HTML, Razor, JSX/TSX and Vue templates for Turkish KVKK form-compliance problems. Text, JSON and SARIF output.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KvkkLint.Core\KvkkLint.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="KvkkLint.Tests" />
+  </ItemGroup>
+</Project>
